@@ -23,17 +23,19 @@ int main() {
     parents[1] = 1;
     std::queue<unsigned int> queue;
     queue.push(1);
+    unsigned int computer;
     while (!queue.empty()) {
-        for (unsigned int connected_computer : adj_list[queue.front()]) {
+        computer = queue.front();
+        queue.pop();
+        for (unsigned int connected_computer : adj_list[computer]) {
             if (parents[connected_computer] == 0) {
-                parents[connected_computer] = queue.front();
+                parents[connected_computer] = computer;
                 if (connected_computer == n) {
                     break;
                 }
                 queue.push(connected_computer);
             }
         }
-        queue.pop();
     }
     if (parents[n] == 0) {
         std::cout << "IMPOSSIBLE\n";
