@@ -43,6 +43,7 @@ int main() {
     directions[a.i][a.j] = ' ';
     std::queue<Point> queue;
     queue.push(a);
+    Point pt;
     const auto visit = [&](char direction, const Point &pt) -> bool {
         if (
             pt.i >= n ||
@@ -60,27 +61,16 @@ int main() {
         return false;
     };
     while (!queue.empty()) {
+        pt = queue.front();
+        queue.pop();
         if (
-            visit(
-                'U',
-                { queue.front().i - 1, queue.front().j }
-            ) ||
-            visit(
-                'D',
-                { queue.front().i + 1, queue.front().j }
-            ) ||
-            visit(
-                'L',
-                { queue.front().i, queue.front().j - 1 }
-            ) ||
-            visit(
-                'R',
-                { queue.front().i, queue.front().j + 1 }
-            )
+            visit('U', { pt.i - 1, pt.j }) ||
+            visit('D', { pt.i + 1, pt.j }) ||
+            visit('L', { pt.i, pt.j - 1 }) ||
+            visit('R', { pt.i, pt.j + 1 })
         ) {
             break;
         }
-        queue.pop();
     }
     if (directions[b.i][b.j] == '\0') {
         std::cout << "NO\n";
